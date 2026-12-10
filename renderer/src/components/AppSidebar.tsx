@@ -27,13 +27,18 @@ import {
   SidebarMenuItem,
 } from '#ui/sidebar';
 
+import { AccountAvatar } from '#components/AccountAvatar';
+import { useAccountDialog } from '#components/AccountDialog';
 import { Logo } from '#components/Hex';
 import { SidebarSection } from '#components/SidebarSection';
+import { SidebarAccountNotice } from '#components/SidebarAccountNotice';
 import { SidebarRestartNotice } from '#components/SidebarRestartNotice';
 import { Wordmark } from '#components/Wordmark';
 import { SidebarUpdateNotice } from '#components/SidebarUpdateNotice';
 import { SidebarSetupProgress } from '#components/SidebarSetupProgress';
+import { useAccount } from '#hooks/use-account';
 import { useCollapsedGroups } from '#hooks/use-collapsed-groups';
+import { AccountStrings } from '#lib/account-text';
 import { InboxStrings } from '#lib/inbox-text';
 import { useT } from '#hooks/use-language';
 import type { Dictionary } from '#locales/index';
@@ -117,6 +122,8 @@ export function AppSidebar() {
   const activeJobs = useActiveJobsCount();
   useRefreshLibraryOnJobDone();
   const inboxCount = useInboxCount();
+  const { data: account } = useAccount();
+  const { open: openAccount } = useAccountDialog();
   const badges: Record<string, { count: number; label: string }> = {
     [JOBS_URL]: { count: activeJobs, label: `${activeJobs} em andamento` },
     [INBOX_URL]: { count: inboxCount, label: InboxStrings.badge(inboxCount) },
@@ -197,6 +204,8 @@ export function AppSidebar() {
 
         {!onSettings && <SidebarRestartNotice />}
 
+        <SidebarAccountNotice />
+
         <SidebarSetupProgress />
 
         <SidebarMenu>
@@ -210,6 +219,27 @@ export function AppSidebar() {
               <span>{t.nav.settings}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
+
+          {account && account.access !== 'locked' && (
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={openAccount}
+                aria-label={AccountStrings.openAccount}
+                className="h-10 select-none overflow-visible text-[13px]"
+              >
+                <AccountAvatar
+                  name={account.name}
+                  email={account.email}
+                  photoUrl={account.photoUrl}
+                  size={28}
+                  premium={account.plan === 'pro'}
+                />
+                <span className="min-w-0 flex-1 truncate text-left">
+                  {account.name ?? account.email}
+                </span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          )}
         </SidebarMenu>
       </SidebarFooter>
     </Sidebar>

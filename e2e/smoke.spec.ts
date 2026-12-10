@@ -18,7 +18,7 @@ const root = path.resolve(__dirname, '..');
  * dados reais. A raiz de dados (Documentos/Zettel) é trocada por `ZETTEL_DATA_ROOT_DIR`.
  */
 function makeUserData(withSettings: boolean): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'homelab-e2e-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'zettel-e2e-'));
 
   if (withSettings) {
     const libraryDir = path.join(dir, 'library');
@@ -40,6 +40,8 @@ const isolatedEnv = (dir: string): NodeJS.ProcessEnv => ({
   ZETTEL_USER_DATA_DIR: dir,
   // Os testes não consultam o GitHub atrás de versão nova.
   ZETTEL_UPDATES: 'off',
+  // Sem login: o bypass só existe fora do app instalado.
+  ZETTEL_ACCOUNT_BYPASS: '1',
   ZETTEL_DATA_ROOT_DIR: dataRoot(dir),
 });
 
