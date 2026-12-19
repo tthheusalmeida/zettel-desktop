@@ -12,10 +12,10 @@ export const OUTPUT = path.join('resources', 'account-config.json');
 
 /** Variável de ambiente de cada campo do arquivo (iguais às do app em desenvolvimento). */
 export const ENV_NAMES = {
-  siteUrl: 'HOMELAB_SITE_URL',
-  apiUrl: 'HOMELAB_API_URL',
-  firebaseApiKey: 'HOMELAB_FIREBASE_API_KEY',
-  signingPublicKey: 'HOMELAB_SIGNING_PUBLIC_KEY',
+  siteUrl: 'ZETTEL_SITE_URL',
+  apiUrl: 'ZETTEL_API_URL',
+  firebaseApiKey: 'ZETTEL_FIREBASE_API_KEY',
+  signingPublicKey: 'ZETTEL_SIGNING_PUBLIC_KEY',
 };
 
 const REQUIRED = ['siteUrl', 'firebaseApiKey', 'signingPublicKey'];

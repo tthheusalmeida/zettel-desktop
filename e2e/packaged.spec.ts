@@ -5,21 +5,21 @@ import * as path from 'node:path';
 import { _electron as electron, expect, test } from '@playwright/test';
 
 // Roda o app EMPACOTADO (`npm run dist:dir` gera release/win-unpacked). Sem ele, o teste é pulado.
-const exe = path.resolve(__dirname, '..', 'release', 'win-unpacked', 'HomeLab.exe');
+const exe = path.resolve(__dirname, '..', 'release', 'win-unpacked', 'Zettel.exe');
 
 test('when running the packaged app, should open the home and find the bundled whisper', async () => {
   test.skip(!fs.existsSync(exe), 'rode `npm run dist:dir` antes');
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'homelab-e2e-pkg-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'zettel-e2e-pkg-'));
   const app = await electron.launch({
     executablePath: exe,
     env: {
       ...process.env,
-      HOMELAB_USER_DATA_DIR: userData,
+      ZETTEL_USER_DATA_DIR: userData,
       // Os testes não consultam o GitHub atrás de versão nova.
-      HOMELAB_UPDATES: 'off',
+      ZETTEL_UPDATES: 'off',
       // O app instalado ignora o bypass: este teste prova isso.
-      HOMELAB_ACCOUNT_BYPASS: '1',
-      HOMELAB_DATA_ROOT_DIR: path.join(userData, 'data-root'),
+      ZETTEL_ACCOUNT_BYPASS: '1',
+      ZETTEL_DATA_ROOT_DIR: path.join(userData, 'data-root'),
     },
   });
 

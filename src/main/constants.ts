@@ -10,13 +10,13 @@ export const FIRST_RUN_SETTINGS_SECTION = 'external';
 
 /** Variáveis de ambiente lidas pelo main (todas opcionais, exceto onde dito). */
 export const MainEnv = {
-  FRONT_URL: 'HOMELAB_FRONT_URL',
-  FRONT_DIST_DIR: 'HOMELAB_FRONT_DIST_DIR',
-  USER_DATA_DIR: 'HOMELAB_USER_DATA_DIR',
+  FRONT_URL: 'ZETTEL_FRONT_URL',
+  FRONT_DIST_DIR: 'ZETTEL_FRONT_DIST_DIR',
+  USER_DATA_DIR: 'ZETTEL_USER_DATA_DIR',
   /** `off` desliga a verificação de atualizações (testes e desenvolvimento). */
-  UPDATES: 'HOMELAB_UPDATES',
-  /** Troca a raiz dos dados (só desenvolvimento e testes): evita escrever em Documentos/HomeLab. */
-  DATA_ROOT_DIR: 'HOMELAB_DATA_ROOT_DIR',
+  UPDATES: 'ZETTEL_UPDATES',
+  /** Troca a raiz dos dados (só desenvolvimento e testes): evita escrever em Documentos/Zettel. */
+  DATA_ROOT_DIR: 'ZETTEL_DATA_ROOT_DIR',
 } as const;
 
 export const UPDATES_OFF = 'off';
@@ -30,8 +30,11 @@ export const DataFiles = {
   components: 'components.json',
 } as const;
 
-/** Pasta-raiz padrão dos dados do HomeLab, dentro de Documentos. */
-export const DATA_ROOT_FOLDER = 'HomeLab';
+/** Pasta-raiz padrão dos dados do Zettel, dentro de Documentos. */
+export const DATA_ROOT_FOLDER = 'Zettel';
+
+/** Pasta de `userData` dentro dos dados de aplicativos do sistema (`%APPDATA%`, `~/.config`). */
+export const USER_DATA_FOLDER = 'zettel';
 
 /** Fundos iguais aos do tema (grafite e cinza claro), para a janela não piscar na cor errada ao abrir. */
 export const WINDOW_BACKGROUNDS = { dark: '#1b1b1b', light: '#f1f1f1' } as const;
@@ -45,7 +48,7 @@ export const SPLASH_PATH = '/splash.html';
 export const SPLASH_WINDOW = {
   width: 340,
   height: 240,
-  title: 'HomeLab',
+  title: 'Zettel',
 } as const;
 
 export const WINDOW = {
@@ -57,5 +60,7 @@ export const WINDOW = {
 
 export const Messages = {
   frontDistMissing: 'Build do front não encontrado. Rode "npm run build:front".',
-  startupErrorTitle: 'Erro ao iniciar o HomeLab',
+  startupErrorTitle: 'Erro ao iniciar o Zettel',
+  startupNoticeTitle: 'Zettel',
+  startupNoticeMessage: 'Não foi possível atualizar a pasta dos seus dados',
 } as const;

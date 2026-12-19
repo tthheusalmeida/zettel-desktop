@@ -35,7 +35,7 @@ describe('ProWelcome', () => {
     act(() => emitEvent(IpcEvents.accountChanged, pro()));
 
     expect(await screen.findByTestId('confetti')).toBeInTheDocument();
-    expect(await screen.findByText('Plano Pro ativado! Obrigado por assinar o HomeLab.')).toBeInTheDocument();
+    expect(await screen.findByText('Plano Pro ativado! Obrigado por assinar o Zettel.')).toBeInTheDocument();
   });
 
   it('when the app already opens as Pro, should not celebrate again', async () => {

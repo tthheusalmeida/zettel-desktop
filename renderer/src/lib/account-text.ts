@@ -158,8 +158,8 @@ export const JobLockStrings = {
 /** O que o usuário vê depois de assinar o Pro. */
 export const ProPlanStrings = {
   title: 'Você é Pro!',
-  thanks: 'Obrigado por apoiar o HomeLab.',
-  welcome: 'Plano Pro ativado! Obrigado por assinar o HomeLab.',
+  thanks: 'Obrigado por apoiar o Zettel.',
+  welcome: 'Plano Pro ativado! Obrigado por assinar o Zettel.',
 } as const;
 
 /** Etiqueta do plano na modal da conta. */

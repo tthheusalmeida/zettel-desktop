@@ -1,8 +1,8 @@
 {
-  "name": "homelab-desktop",
+  "name": "zettel",
   "version": "0.2.0",
   "private": true,
-  "description": "HomeLab desktop (Electron)",
+  "description": "Zettel desktop (Electron)",
   "license": "PolyForm-Strict-1.0.0",
   "main": "dist/main/index.js",
   "engines": {
@@ -12,7 +12,7 @@
     "build:main": "tsc -p tsconfig.build.json && npm run build:preload && npm run build:login-scene",
     "build": "npm run build:renderer && npm run build:main",
     "start": "npm run build && electron .",
-    "dev": "npm run build:main && concurrently -k -n app \"vite --config vite.renderer.main.config.mts\" \"wait-on tcp:5173 && cross-env HOMELAB_FRONT_URL=http://localhost:5173 electron .\"",
+    "dev": "npm run build:main && concurrently -k -n app \"vite --config vite.renderer.main.config.mts\" \"wait-on tcp:5173 && cross-env ZETTEL_FRONT_URL=http://localhost:5173 electron .\"",
     "lint": "eslint \"src/**/*.ts\"",
     "format": "prettier --write \"src/**/*.ts\"",
     "test": "jest",
@@ -141,5 +141,5 @@
     "yauzl": "^3.4.0",
     "yazl": "^3.3.1"
   },
-  "author": "HomeLab"
+  "author": "Zettel"
 }

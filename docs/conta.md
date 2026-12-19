@@ -1,6 +1,6 @@
 # Conta e plano
 
-O app só abre com uma conta. O login é feito **no site** (Google, no navegador do sistema) e o plano é confirmado no servidor do `homelab-web` (`/api/me`). O app guarda só o necessário para continuar logado e para trabalhar sem internet por um tempo limitado. As regras dos planos moram no servidor (`homelab-web/src/Plans.php` e `Entitlement.php`); aqui está o lado do app.
+O app só abre com uma conta. O login é feito **no site** (Google, no navegador do sistema) e o plano é confirmado no servidor do `zettel-web` (`/api/me`). O app guarda só o necessário para continuar logado e para trabalhar sem internet por um tempo limitado. As regras dos planos moram no servidor (`zettel-web/src/Plans.php` e `Entitlement.php`); aqui está o lado do app.
 
 ## Planos (resumo do servidor)
 | Plano | Vale | Sem internet |
@@ -24,7 +24,7 @@ O app só abre com uma conta. O login é feito **no site** (Google, no navegador
 
 O app confirma o plano ao abrir (em segundo plano, mostrando a última resposta válida enquanto isso), a cada 30 minutos e no fim da validade. Sem resposta válida e sem internet, bloqueia e tenta de novo a cada minuto.
 
-## Limites por plano (alinhados ao `homelab-web`)
+## Limites por plano (alinhados ao `zettel-web`)
 As permissões vêm assinadas no `/api/me` (`Plans.php`). O `AccessPolicy` aplica por canal:
 
 | Canal | Permissão | Teste | Pro |
@@ -69,8 +69,8 @@ O app lê `account-config.json` ao lado dos binários (`resources/` no projeto, 
 | `signingPublicKey` | chave pública Ed25519 (base64, 32 bytes) gerada por `tools/gen-signing-keys.php` do site |
 
 - **App instalado:** só `https`, e variáveis de ambiente são **ignoradas** (ninguém redireciona o app publicado).
-- **Desenvolvimento (não empacotado):** o app lê as variáveis `HOMELAB_*` do `.env.local` da raiz (só elas; o resto do arquivo é ignorado, `src/main/dev-env.ts`). As variáveis `HOMELAB_SITE_URL`, `HOMELAB_API_URL`, `HOMELAB_FIREBASE_API_KEY` e `HOMELAB_SIGNING_PUBLIC_KEY` sobrescrevem o arquivo, e `http://localhost` vale (site rodando com `tools/dev.sh`).
-- **Sem login em desenvolvimento e nos testes:** `HOMELAB_ACCOUNT_BYPASS=1` (ignorado no app instalado; o teste E2E do app empacotado confere isso).
+- **Desenvolvimento (não empacotado):** o app lê as variáveis `ZETTEL_*` do `.env.local` da raiz (só elas; o resto do arquivo é ignorado, `src/main/dev-env.ts`). As variáveis `ZETTEL_SITE_URL`, `ZETTEL_API_URL`, `ZETTEL_FIREBASE_API_KEY` e `ZETTEL_SIGNING_PUBLIC_KEY` sobrescrevem o arquivo, e `http://localhost` vale (site rodando com `tools/dev.sh`).
+- **Sem login em desenvolvimento e nos testes:** `ZETTEL_ACCOUNT_BYPASS=1` (ignorado no app instalado; o teste E2E do app empacotado confere isso).
 - Sem configuração válida, o app instalado fica em `not-configured`.
 
 ## Canais e eventos
@@ -89,7 +89,7 @@ Limites conhecidos (o código fica visível no GitHub, então dá para recompila
 - O instalador não é assinado (sem certificado de código): ninguém prova que um `.exe` veio daqui.
 
 ## Build e CI
-`scripts/write-account-config.mjs` gera `resources/account-config.json` a partir das variáveis `HOMELAB_*` (na CI, as Variables do GitHub, em modo estrito: falta valor, o build falha). Detalhes em `empacotamento.md`.
+`scripts/write-account-config.mjs` gera `resources/account-config.json` a partir das variáveis `ZETTEL_*` (na CI, as Variables do GitHub, em modo estrito: falta valor, o build falha). Detalhes em `empacotamento.md`.
 
 ## Ainda não feito
 - Conformidade que depende de texto jurídico ou do site: aviso de direitos autorais ao importar (item 3 abaixo), identificação da empresa na tela "Sobre" (5), excluir e exportar dados (8, as rotas ainda não existem no site) e a regra de teste contra hosts de fonte (6).
@@ -97,7 +97,7 @@ Limites conhecidos (o código fica visível no GitHub, então dá para recompila
 
 
 ## Conformidade (LGPD, CDC, ECA Digital): parte do app
-O plano completo (site e app) está em `homelab-web`. Aqui fica só o que o app faz. Cada item entra junto da Fase 2, no cadastro e login com Firebase.
+O plano completo (site e app) está em `zettel-web`. Aqui fica só o que o app faz. Cada item entra junto da Fase 2, no cadastro e login com Firebase.
 
 1. **Aceite dos termos.** No primeiro login o site mostra Termos e Privacidade com aceite explícito e grava `termsVersion` e `termsAcceptedAt` no usuário. A parte assinada do `/api/me` traz `termsOk` (aceitou a versão vigente). O app trata `termsOk=false` como `locked` com o motivo `terms-required`; "Continuar no navegador" abre `<site>/entrar/`, que pede o aceite. **Feito** (site e app).
 2. **Idade.** Autodeclaração ("tenho mais de 18 anos") não vale. A parte assinada do `/api/me` traz `ageOk`: `true` quando a verificação não é exigida (flag do servidor desligada) ou já foi registrada (`ageVerified: { method, at }`, sem data de nascimento). O app trava com o mesmo motivo `terms-required` quando `ageOk=false` (a tela de login do site também pede a idade). **Feito**. O método de verificação é escolhido depois da orientação jurídica; o app só reage ao resultado.
@@ -151,8 +151,8 @@ Há um só botão (`components/SubscribeButton.tsx`), usado nas paredes do Pro, 
 
 - **Coroa no avatar:** quem tem o plano Pro ganha o adesivo de coroa do site no canto superior direito do hexágono da foto, no menu lateral e na modal da conta (`AccountAvatar` com `premium`). Ela fica virada para a esquerda, a 30° (o ângulo da aresta do hexágono), apoiada no vértice de cima e avançando para o lado esquerdo.
 - **Etiqueta do plano (`PlanTag`):** na modal da conta, no canto direito do **Perfil**, ao lado do nome: cinza "Teste grátis" (discreta), **ciano** "Plano Pro" (o destaque) e cinza apagado "Teste encerrado", na forma de hexágono achatado do site.
-- **Modal da conta no Pro:** o painel ganha o destaque em azul ciano (cor da marca), "Você é Pro!" e "Obrigado por apoiar o HomeLab." (a coroa já está no avatar, então não se repete no texto). O nome do plano também fica ciano.
-- **Fundo 3D:** o painel do plano (Pro) e o painel "homelab — status" da **Início** (Pro) trocam a colmeia 2D simples pela colmeia 3D do app (`HexScene` com `backdrop`: só a colmeia, sem o logo, no tamanho do próprio espaço, ancorada à direita e desvanecendo para a esquerda para o texto continuar legível). Na Início ela cobre o painel desvanecendo para a esquerda e tem um efeito que escurece as bordas (tema escuro). Fora do Pro, a Início mantém o desenho simples.
+- **Modal da conta no Pro:** o painel ganha o destaque em azul ciano (cor da marca), "Você é Pro!" e "Obrigado por apoiar o Zettel." (a coroa já está no avatar, então não se repete no texto). O nome do plano também fica ciano.
+- **Fundo 3D:** o painel do plano (Pro) e o painel "zettel — status" da **Início** (Pro) trocam a colmeia 2D simples pela colmeia 3D do app (`HexScene` com `backdrop`: só a colmeia, sem o logo, no tamanho do próprio espaço, ancorada à direita e desvanecendo para a esquerda para o texto continuar legível). Na Início ela cobre o painel desvanecendo para a esquerda e tem um efeito que escurece as bordas (tema escuro). Fora do Pro, a Início mantém o desenho simples.
 - **Transição entre planos:** o painel do plano é refeito quando o plano muda (teste, Pro, vencido) e entra com um fade; a etiqueta do perfil também é refeita e entra com um leve crescimento.
 - **Criações de hoje:** no Pro os hexágonos continuam em cada item, **pulsando** (3 por item, em ciano, um atrás do outro), no lugar dos hexágonos de cota do teste.
 - **Comemoração:** quando o plano muda de teste (ou vencido) para Pro com o app aberto, o confete estoura no meio da janela e um aviso agradece (`ProWelcome`). Abrir o app já como Pro não comemora de novo.

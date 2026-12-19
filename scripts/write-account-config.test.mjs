@@ -9,7 +9,7 @@ import { buildAccountConfig, ENV_NAMES, OUTPUT, writeAccountConfig } from './wri
 
 const KEY = Buffer.alloc(32, 9).toString('base64');
 const VALID = {
-  [ENV_NAMES.siteUrl]: 'https://homelab.exemplo/',
+  [ENV_NAMES.siteUrl]: 'https://zettel.exemplo/',
   [ENV_NAMES.firebaseApiKey]: 'AIza-web-key',
   [ENV_NAMES.signingPublicKey]: KEY,
 };
@@ -21,7 +21,7 @@ test('when every variable is valid, should build the config without the trailing
 
   assert.deepEqual(errors, []);
   assert.deepEqual(config, {
-    siteUrl: 'https://homelab.exemplo',
+    siteUrl: 'https://zettel.exemplo',
     firebaseApiKey: 'AIza-web-key',
     signingPublicKey: KEY,
   });
@@ -31,11 +31,11 @@ test('when a required variable is missing, should name it in the errors', () => 
   const { errors } = buildAccountConfig({ ...VALID, [ENV_NAMES.firebaseApiKey]: '' });
 
   assert.equal(errors.length, 1);
-  assert.match(errors[0], /HOMELAB_FIREBASE_API_KEY/);
+  assert.match(errors[0], /ZETTEL_FIREBASE_API_KEY/);
 });
 
 test('when the site is plain http, should refuse it', () => {
-  const { errors } = buildAccountConfig({ ...VALID, [ENV_NAMES.siteUrl]: 'http://homelab.exemplo' });
+  const { errors } = buildAccountConfig({ ...VALID, [ENV_NAMES.siteUrl]: 'http://zettel.exemplo' });
 
   assert.match(errors.join(), /https/);
 });
@@ -52,7 +52,7 @@ test('when strict and valid, should write the file', () => {
   const root = tmp();
 
   assert.equal(writeAccountConfig({ env: VALID, root, optional: false }).written, true);
-  assert.equal(read(root).siteUrl, 'https://homelab.exemplo');
+  assert.equal(read(root).siteUrl, 'https://zettel.exemplo');
 });
 
 test('when strict and something is missing, should fail without writing', () => {

@@ -1,9 +1,9 @@
 /** Só variáveis do app entram: o `.env.local` pode guardar outras coisas (ex.: chaves do site) que o app não deve ver. */
-const APP_PREFIX = 'HOMELAB_';
+const APP_PREFIX = 'ZETTEL_';
 
 /**
  * Lê o texto de um `.env.local` (`NOME=valor`, `#` comenta, aspas opcionais) e põe no ambiente as
- * variáveis `HOMELAB_*` que ainda não existem. Só para desenvolvimento (`npm run dev`): o app
+ * variáveis `ZETTEL_*` que ainda não existem. Só para desenvolvimento (`npm run dev`): o app
  * instalado nunca chama isto.
  */
 export function loadDevEnv(text: string, env: NodeJS.ProcessEnv): string[] {

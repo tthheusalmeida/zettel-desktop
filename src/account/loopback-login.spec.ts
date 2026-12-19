@@ -23,7 +23,7 @@ function get(port: number, path: string, headers: http.OutgoingHttpHeaders = {})
 async function start(timeoutMs?: number, extra: { scenePath?: string; lingerMs?: number } = {}) {
   const opened: string[] = [];
   const login = new LoopbackLogin({
-    siteUrl: 'https://homelab.exemplo',
+    siteUrl: 'https://zettel.exemplo',
     openExternal: (url) => void opened.push(url),
     timeoutMs,
     ...extra,
@@ -49,7 +49,7 @@ describe('LoopbackLogin', () => {
   it('when the login starts, should open the site with the port and a random state', async () => {
     const { attempt, url, port, state } = await start();
 
-    expect(url.origin + url.pathname).toBe('https://homelab.exemplo/entrar/');
+    expect(url.origin + url.pathname).toBe('https://zettel.exemplo/entrar/');
     expect(url.searchParams.get('app')).toBe('1');
     expect(port).toBeGreaterThanOrEqual(1024);
     expect(state).toMatch(/^[A-Za-z0-9_-]{16,128}$/);
@@ -183,7 +183,7 @@ describe('LoopbackLogin', () => {
 
   it('when the system browser cannot be opened, should reject the attempt', async () => {
     const login = new LoopbackLogin({
-      siteUrl: 'https://homelab.exemplo',
+      siteUrl: 'https://zettel.exemplo',
       openExternal: () => {
         throw new Error('no browser');
       },

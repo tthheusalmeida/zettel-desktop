@@ -19,7 +19,7 @@ interface HexSceneProps {
 }
 
 /**
- * Fundo 3D da marca: o logo do HomeLab (três hexágonos) sobre um campo de colmeia animado, o mesmo da
+ * Fundo 3D da marca: o logo do Zettel (três hexágonos) sobre um campo de colmeia animado, o mesmo da
  * página do site. Decorativo: sem WebGL (ou em testes) não desenha nada e a tela segue funcionando.
  * O three.js só é carregado quando o componente aparece (import dinâmico).
  */

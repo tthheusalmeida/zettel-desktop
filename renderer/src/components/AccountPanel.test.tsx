@@ -111,7 +111,7 @@ describe('AccountPanel', () => {
     const celebration = await screen.findByTestId('pro-celebration');
 
     expect(celebration).toHaveTextContent('Você é Pro!');
-    expect(celebration).toHaveTextContent('Obrigado por apoiar o HomeLab.');
+    expect(celebration).toHaveTextContent('Obrigado por apoiar o Zettel.');
     expect(celebration).not.toHaveTextContent(/criações sem limite estão liberados/i);
     expect(celebration.querySelectorAll('img')).toHaveLength(0);
     expect(screen.getByText('Pro', { selector: 'p.text-sm' })).toHaveClass('text-brand-text');

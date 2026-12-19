@@ -14,10 +14,10 @@
 - "Salvo" aparece como **snackbar** no canto inferior direito (some em 3 s, com barra de progresso). Quando uma gravação exige reinício, o aviso "Reiniciar agora" aparece no rodapé da tela **e fica fixado na barra lateral do app** (cartão "Reinício pendente" com o botão, acima de Configurações; dentro das Configurações o cartão se esconde para não repetir o aviso), mesmo depois de sair delas. O estado vive no main (`RestartState`, canais `app:restart-pending` e `app:mark-restart-pending`, evento `app:restart-needed`), então sobrevive a sair e voltar das Configurações e zera ao reiniciar. Código em `renderer/settings` e `SidebarRestartNotice`.
 
 ## Armazenamento
-Tudo o que é do usuário mora numa **raiz fixa**, `Documentos/HomeLab` (`HOMELAB_DATA_ROOT_DIR` troca a raiz em testes e desenvolvimento), segmentada por tipo, para o backup ser simples:
+Tudo o que é do usuário mora numa **raiz fixa**, `Documentos/Zettel` (`ZETTEL_DATA_ROOT_DIR` troca a raiz em testes e desenvolvimento), segmentada por tipo, para o backup ser simples:
 
 ```
-Documentos/HomeLab/
+Documentos/Zettel/
 ├─ library/        páginas e livros (único caminho que o usuário pode trocar)
 ├─ inbox/          documentos pendentes dos jobs
 ├─ data/           jobs.json, chats.json, ai-usage.json
@@ -28,17 +28,17 @@ Documentos/HomeLab/
 - `settings.json` (em `config/`): só a pasta da biblioteca, a aparência, o endereço do Ollama e `support.starPromptHidden` (convite da estrela, `apoio.md`), `updates.autoCheck` (verificação automática de atualizações, padrão ligada). Escrita atômica com cópia `.bak` da última versão boa; valores ausentes recebem o padrão; valores antigos de pastas e do Whisper que sobrarem no arquivo são ignorados. Arquivo ilegível: usa o `.bak` (e avisa); sem `.bak`, vai para `.corrupt` e o app segue com os padrões.
 - `prompts.json` (em `config/`): os prompts de IA que o usuário personalizou, em versões nomeadas (ver `prompts.md`).
 - `jobs.json`, `chats.json` e `ai-usage.json` (em `data/`): ver `persistencia.md`.
-- `secrets.json` fica em `app.getPath('userData')` (ex.: `%APPDATA%\homelab-desktop`), **fora da raiz e fora do backup**: chaves de API **cifradas** com `safeStorage` (DPAPI no Windows, Keychain no macOS, libsecret no Linux), pela API **assíncrona**. Se o sistema trocar a chave de criptografia (`shouldReEncrypt`), o segredo é regravado. Sem criptografia disponível, o app recusa salvar. Segredo que não decifra conta como não configurado.
+- `secrets.json` fica em `app.getPath('userData')` (ex.: `%APPDATA%\zettel`), **fora da raiz e fora do backup**: chaves de API **cifradas** com `safeStorage` (DPAPI no Windows, Keychain no macOS, libsecret no Linux), pela API **assíncrona**. Se o sistema trocar a chave de criptografia (`shouldReEncrypt`), o segredo é regravado. Sem criptografia disponível, o app recusa salvar. Segredo que não decifra conta como não configurado.
 - O renderer **nunca** recebe a chave: só `configured` e a versão mascarada (`••••••••` + 4 últimos caracteres).
-- `HOMELAB_USER_DATA_DIR` aponta o `userData` para outra pasta (testes e desenvolvimento).
+- `ZETTEL_USER_DATA_DIR` aponta o `userData` para outra pasta (testes e desenvolvimento).
 - **Migração do formato antigo:** na primeira abertura depois da mudança, se existe o `settings.json` antigo em `userData`, o app mostra uma janela perguntando se **move** os dados para a raiz nova, **mantém** a biblioteca onde está ou deixa para depois. Nada é apagado: os arquivos antigos viram `.migrated` e as pastas antigas continuam intactas até o usuário removê-las (`src/main/legacy-migration.ts`; sai do código depois).
 
 ## Padrões (primeira execução)
 | Item | Padrão |
 |---|---|
-| Biblioteca | `Documentos/HomeLab/library` (única pasta escolhida pelo usuário) |
-| Entrada | `Documentos/HomeLab/inbox` (fixa) |
-| Temporários | `Documentos/HomeLab/temp/video` e `.../temp/audio` (fixos) |
+| Biblioteca | `Documentos/Zettel/library` (única pasta escolhida pelo usuário) |
+| Entrada | `Documentos/Zettel/inbox` (fixa) |
+| Temporários | `Documentos/Zettel/temp/video` e `.../temp/audio` (fixos) |
 | Whisper | `resources/bin/<platform>-<arch>`, executável `whisper-cli(.exe)`, modelo `ggml-large-v3-turbo.bin` **na mesma pasta** (fixos; só dá para testar) |
 | Ollama | `http://localhost:11434` (com o **assistente local** instalado e este endereço no padrão, o app usa o assistente, em `http://127.0.0.1:11435`; ver `componentes.md`) |
 | Aparência | tema `system` (acompanha o Windows), cor de destaque `cyan` (a do ícone) e leitura: fonte padrão, letra 16, zoom 100% e cores do tema (intensidades 50 e 900 ao escolher uma cor) |

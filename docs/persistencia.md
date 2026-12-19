@@ -28,7 +28,7 @@ Status: **implementado** (ver "Como ficou" no fim; o smoke E2E fica para o usuá
 ## Estrutura nova
 
 ```
-Documentos/HomeLab/                  raiz FIXA (não é configurável)
+Documentos/Zettel/                  raiz FIXA (não é configurável)
 ├─ library/                          páginas e livros (único caminho configurável; este é o padrão)
 ├─ inbox/                            documentos pendentes gerados pelos jobs
 ├─ data/
@@ -46,14 +46,14 @@ Documentos/HomeLab/                  raiz FIXA (não é configurável)
 - **Um JSON por assunto** (`jobs.json`, `chats.json`), não um arquivo por item. Por quê é seguro: o app lê tudo na abertura e regrava o arquivo a cada mudança; texto puro, mesmo com centenas de jobs e chats, são poucos MB. Proteções: escrita **atômica** (grava `.tmp` e renomeia, como o `JsonFile` atual), `version` no arquivo e uma cópia `.bak` da última versão boa; arquivo ilegível vai para `.corrupt` e o app abre com o `.bak`. Se um dia ficar pesado, essa decisão é revista (a `JobRepository` já esconde o armazenamento).
 - **Fora da raiz, em `userData`:** `secrets.json` (chave do Gemini, cifrada pelo `safeStorage` com chave do usuário do sistema, **não portável**), `localStorage` (preferências de tela) e arquivos do Chromium.
 - A raiz é **fixa** porque só a **biblioteca** pode mudar de lugar (ver abaixo). Sem ponteiro `root.json`, sem pasta de dados configurável.
-- `HOMELAB_DATA_ROOT_DIR` (só desenvolvimento e testes) troca a raiz, para o E2E e os testes **não escreverem nos Documentos reais**.
+- `ZETTEL_DATA_ROOT_DIR` (só desenvolvimento e testes) troca a raiz, para o E2E e os testes **não escreverem nos Documentos reais**.
 
 ## Configurações: menos campos
 Hoje a janela expõe 4 pastas, a pasta do Whisper, o executável e o modelo. Passa a ser:
 
 | Fica | Sai da tela (vira padrão fixo) |
 |---|---|
-| **Pasta da biblioteca** (seletor; padrão `Documentos/HomeLab/library`) | Pasta da inbox, dos temporários de vídeo e de áudio |
+| **Pasta da biblioteca** (seletor; padrão `Documentos/Zettel/library`) | Pasta da inbox, dos temporários de vídeo e de áudio |
 | Aparência (tema e cor) | Pasta, executável e modelo do Whisper (padrão: `resources/bin/<plataforma>`, `whisper-cli(.exe)`, `ggml-large-v3-turbo.bin`) |
 | Chave do Gemini (testar/salvar) | |
 | URL do Ollama (padrão `http://localhost:11434`) | |
@@ -69,7 +69,7 @@ Hoje a janela expõe 4 pastas, a pasta do Whisper, o executável e o modelo. Pas
 
 ## O que é "migração"
 Hoje seus dados estão em pastas soltas (`D:\homelab\lib`, `D:/homelab/temp/docs`...) e os arquivos de estado em `userData`; a estrutura nova junta tudo na raiz fixa. "Migração" é **levar o que já existe para o lugar novo**. Ela usa a **mesma rotina de mover a biblioteca** que o usuário terá ao trocar a pasta nas Configurações (`LibraryMover`), então não é código descartável:
-- **Biblioteca (páginas e livros):** movida de `D:\homelab\lib` para `Documentos/HomeLab/library` (ou para a pasta que você escolher), copiando, conferindo e reindexando.
+- **Biblioteca (páginas e livros):** movida de `D:\homelab\lib` para `Documentos/Zettel/library` (ou para a pasta que você escolher), copiando, conferindo e reindexando.
 - **Inbox, `ai-usage.json` e `settings.json`:** copiados para a estrutura nova.
 - Em todos os casos o app **pede confirmação** e **não apaga a origem** sem você marcar a opção; só você decide apagar `D:\homelab\lib` depois de conferir.
 - A etapa que lê o **formato antigo** (caminhos soltos e `userData`) é a única parte temporária e sai do código depois. Jobs e chats antigos não existem em disco, então não há o que migrar.
@@ -144,7 +144,7 @@ Hoje seus dados estão em pastas soltas (`D:\homelab\lib`, `D:/homelab/temp/docs
 4. Páginas e livros vão para a **pasta da biblioteca configurada nesta máquina**; o app reindexa. Jobs, chats, uso e configurações são recarregados reiniciando o app (botão "Reiniciar agora" ao final).
 5. A chave do Gemini precisa ser digitada de novo (aviso na tela final).
 
-**Formato:** `homelab-backup-AAAA-MM-DD.zip` com `manifest.json` (`version`, `createdAt`, `appVersion`, `items`), `library/` (páginas e `books/`), `inbox/`, `data/`, `config/`.
+**Formato:** `zettel-backup-AAAA-MM-DD.zip` com `manifest.json` (`version`, `createdAt`, `appVersion`, `items`), `library/` (páginas e `books/`), `inbox/`, `data/`, `config/`.
 
 **Implementação**
 - **Zip: biblioteca JavaScript, não ferramenta do sistema.** Não há zip nativo uniforme: o Node só tem `zlib` (gzip/deflate, sem formato zip) e o Electron não oferece zip. Cada sistema teria um caminho: no Windows o `tar.exe` (bsdtar, testado aqui) gera zip, o macOS tem `zip`/`ditto`, e o Linux **pode não ter** `zip` instalado. Além disso, programas externos não dão progresso por arquivo, não deixam ler só o `manifest.json` e dificultam a validação contra zip-slip.
@@ -200,7 +200,7 @@ Nada falha em silêncio. Um aviso único (snackbar com "ver detalhes" para erros
 7. **Aviso de contexto:** em um chat longo (colar texto grande), o aviso de tamanho aparece **antes** do envio, com as opções de enviar ou abrir chat novo.
 8. **Backup:** em Configurações → Backup, desmarcar um item (ex.: Chats), ver os tamanhos, o aviso do que não entra e o progresso; salvar o `.zip`; abrir o zip e conferir `manifest.json` e que **não** há chave nem `temp`. Cancelar no meio: nenhum zip parcial.
 9. **Restaurar (mesclar):** restaurar o zip na mesma máquina: nada duplica e nada do atual é sobrescrito. **Restaurar (substituir)** depois de apagar um livro: o livro volta; apagar outro item e provocar falha (zip corrompido): aviso claro e dados intactos.
-10. **Backup em máquina limpa** (ou com `HOMELAB_USER_DATA_DIR` novo): restaurar o zip traz páginas, livros, jobs e chats; a chave do Gemini precisa ser digitada de novo.
+10. **Backup em máquina limpa** (ou com `ZETTEL_USER_DATA_DIR` novo): restaurar o zip traz páginas, livros, jobs e chats; a chave do Gemini precisa ser digitada de novo.
 11. Provocar uma falha de gravação (pasta somente leitura): o app avisa em vez de falhar em silêncio.
 
 ## Riscos e decisões em aberto

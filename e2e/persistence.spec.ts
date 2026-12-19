@@ -21,7 +21,7 @@ interface Sandbox {
 }
 
 function makeSandbox(): Sandbox {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'homelab-e2e-persist-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'zettel-e2e-persist-'));
   const sandbox: Sandbox = {
     dir,
     userData: path.join(dir, 'user-data'),
@@ -47,12 +47,12 @@ function launch(sandbox: Sandbox): Promise<ElectronApplication> {
     args: [root],
     env: {
       ...process.env,
-      HOMELAB_USER_DATA_DIR: sandbox.userData,
+      ZETTEL_USER_DATA_DIR: sandbox.userData,
       // Os testes não consultam o GitHub atrás de versão nova.
-      HOMELAB_UPDATES: 'off',
+      ZETTEL_UPDATES: 'off',
       // Sem login: o bypass só existe fora do app instalado.
-      HOMELAB_ACCOUNT_BYPASS: '1',
-      HOMELAB_DATA_ROOT_DIR: sandbox.dataRoot,
+      ZETTEL_ACCOUNT_BYPASS: '1',
+      ZETTEL_DATA_ROOT_DIR: sandbox.dataRoot,
     },
   });
 }

@@ -47,9 +47,9 @@ p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
 
 export const LOGIN_DONE_PAGE =
   '<!doctype html><html lang="pt-BR"><meta charset="utf-8">' +
-  '<meta name="viewport" content="width=device-width,initial-scale=1"><title>HomeLab</title>' +
+  '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Zettel</title>' +
   `<style>${STYLE}</style><body>` +
   '<canvas id="bg" aria-hidden="true"></canvas>' +
-  `<div class="brand"><div id="logo-space">${LOGO}</div><span class="name">HomeLab</span></div>` +
-  '<main class="card"><h1>Pronto!</h1><p>Você já pode fechar esta aba e voltar ao HomeLab.</p></main>' +
+  `<div class="brand"><div id="logo-space">${LOGO}</div><span class="name">Zettel</span></div>` +
+  '<main class="card"><h1>Pronto!</h1><p>Você já pode fechar esta aba e voltar ao Zettel.</p></main>' +
   '<script src="/login-scene.js"></script></body></html>';

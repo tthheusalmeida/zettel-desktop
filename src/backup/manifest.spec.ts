@@ -60,8 +60,14 @@ describe('parseManifest', () => {
     expect(parsed.appVersion).toBe('1.0.0');
   });
 
-  it('when the zip has no manifest (null), should reject saying it is not a HomeLab backup', () => {
+  it('when the zip has no manifest (null), should reject saying it is not a Zettel backup', () => {
     expect(() => parseManifest(null)).toThrow(expect.objectContaining({ code: 'VALIDATION' }));
+  });
+
+  it('when the manifest uses the format name from before Zettel (homelab-backup), should still accept it', () => {
+    const legacy = JSON.stringify({ ...manifest(), format: 'homelab-backup' });
+
+    expect(parseManifest(legacy).items).toStrictEqual(manifest().items);
   });
 
   it.each([

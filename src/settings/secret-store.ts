@@ -24,7 +24,7 @@ export interface SecretCipher {
 export type SecretKey =
   | `${ExternalProviderId}.apiKey`
   | 'platform.cookies'
-  /** Sessão da conta HomeLab (refresh token do login pelo site). */
+  /** Sessão da conta Zettel (refresh token do login pelo site). */
   | 'account.refreshToken';
 
 /** Nome do segredo que guarda a chave de API do provider. */

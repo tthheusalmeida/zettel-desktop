@@ -8,7 +8,9 @@ import { IpcError, IpcErrorCode } from '../shared/errors';
 
 import type { ZipEntryInfo } from './zip';
 
-export const BACKUP_FORMAT = 'homelab-backup';
+export const BACKUP_FORMAT = 'zettel-backup';
+/** Nome do formato antes de 0.3.0 (HomeLab): backups antigos continuam legíveis. */
+export const LEGACY_BACKUP_FORMAT = 'homelab-backup';
 export const BACKUP_VERSION = 1;
 export const MANIFEST_ENTRY = 'manifest.json';
 
@@ -46,9 +48,9 @@ export const NOT_INCLUDED: readonly BackupExclusionId[] = [
 ];
 
 export const ManifestMessages = {
-  notManifest: 'Este arquivo não é um backup do HomeLab (o manifesto está ausente ou ilegível).',
+  notManifest: 'Este arquivo não é um backup do Zettel (o manifesto está ausente ou ilegível).',
   tooNew:
-    'Este backup foi criado por uma versão mais nova do HomeLab. Atualize o app para restaurá-lo.',
+    'Este backup foi criado por uma versão mais nova do Zettel. Atualize o app para restaurá-lo.',
   unknownEntry: (name: string) => `O backup contém um arquivo inesperado: ${name}`,
   missingItem: (id: string) => `O backup diz ter "${id}", mas os arquivos não estão no zip.`,
 } as const;
@@ -106,7 +108,7 @@ export function parseManifest(text: string | null): BackupManifest {
 
   if (
     !data ||
-    data.format !== BACKUP_FORMAT ||
+    (data.format !== BACKUP_FORMAT && data.format !== LEGACY_BACKUP_FORMAT) ||
     typeof data.version !== 'number' ||
     !Array.isArray(data.items)
   ) {

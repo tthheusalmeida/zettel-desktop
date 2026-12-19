@@ -2,7 +2,7 @@ import { AccountEnv, isBypassEnabled, parseAccountConfig } from './account-confi
 
 const KEY = Buffer.alloc(32, 7).toString('base64');
 const FILE = {
-  siteUrl: 'https://homelab.exemplo/',
+  siteUrl: 'https://zettel.exemplo/',
   firebaseApiKey: 'AIza-public-web-key',
   signingPublicKey: KEY,
 };
@@ -10,8 +10,8 @@ const FILE = {
 describe('parseAccountConfig', () => {
   it('when the file is complete, should derive the API address from the site', () => {
     expect(parseAccountConfig(FILE, { packaged: true, env: {} })).toEqual({
-      siteUrl: 'https://homelab.exemplo',
-      apiUrl: 'https://homelab.exemplo/api',
+      siteUrl: 'https://zettel.exemplo',
+      apiUrl: 'https://zettel.exemplo/api',
       firebaseApiKey: 'AIza-public-web-key',
       signingPublicKey: KEY,
     });
@@ -21,7 +21,7 @@ describe('parseAccountConfig', () => {
     const env = { [AccountEnv.SITE_URL]: 'https://evil.example' };
 
     expect(parseAccountConfig(FILE, { packaged: true, env })?.siteUrl).toBe(
-      'https://homelab.exemplo',
+      'https://zettel.exemplo',
     );
   });
 
@@ -45,7 +45,7 @@ describe('parseAccountConfig', () => {
   it('when unpackaged points to http on a remote host, should refuse the configuration', () => {
     expect(
       parseAccountConfig(
-        { ...FILE, siteUrl: 'http://homelab.exemplo' },
+        { ...FILE, siteUrl: 'http://zettel.exemplo' },
         { packaged: false, env: {} },
       ),
     ).toBeNull();

@@ -1,5 +1,5 @@
 /** Repositório do projeto: destino do convite para apoiar com uma estrela. */
-export const REPOSITORY_URL = 'https://github.com/tthheusalmeida/homelab';
+export const REPOSITORY_URL = 'https://github.com/tthheusalmeida/zettel-desktop';
 
 /**
  * Instante do ponto crítico da implosão da logo (47% de 7,5 × `--duration-enter`): os hexágonos
@@ -16,10 +16,10 @@ export const THANKS_VISIBLE_MS = 4800;
 /** Textos do convite para apoiar o projeto (Configurações > Sobre). */
 export const SupportStrings = {
   title: 'Apoie o projeto',
-  message: 'Gostando do HomeLab? Uma estrela no GitHub ajuda a apoiar o desenvolvimento.',
+  message: 'Gostando do Zettel? Uma estrela no GitHub ajuda a apoiar o desenvolvimento.',
   open: 'Abrir no GitHub',
   alreadyStarred: 'Já dei minha estrela',
   thanksTitle: 'Obrigado pelo apoio!',
-  thanksMessage: 'Sua estrela ajuda o HomeLab a continuar evoluindo.',
+  thanksMessage: 'Sua estrela ajuda o Zettel a continuar evoluindo.',
   requestFailed: 'Não foi possível salvar sua escolha. Tente de novo.',
 } as const;

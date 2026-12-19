@@ -61,7 +61,7 @@ describe('AccountGate', () => {
 
     expect(await screen.findByText('Bem-vindo!')).toBeInTheDocument();
     expect(screen.getByText(/é preciso fazer login/i)).toBeInTheDocument();
-    expect(screen.getByText('HomeLab')).toBeInTheDocument();
+    expect(screen.getByText('Zettel')).toBeInTheDocument();
     expect(screen.queryByText(/google/i)).not.toBeInTheDocument();
   });
 

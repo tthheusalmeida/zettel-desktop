@@ -2,7 +2,7 @@ import type { AccountConfigText } from './account-messages';
 
 /** Endereços e chaves públicas que ligam o app ao site (nenhuma delas é segredo). */
 export interface AccountConfig {
-  /** Site onde o usuário entra e assina (ex.: `https://homelab.exemplo`). */
+  /** Site onde o usuário entra e assina (ex.: `https://zettel.exemplo`). */
   siteUrl: string;
   /** API que confirma o plano (por padrão, `<siteUrl>/api`). */
   apiUrl: string;
@@ -17,12 +17,12 @@ export const ACCOUNT_CONFIG_FILE = 'account-config.json';
 
 /** Variáveis de ambiente (só valem fora do app instalado: nunca redirecionam o app publicado). */
 export const AccountEnv = {
-  SITE_URL: 'HOMELAB_SITE_URL',
-  API_URL: 'HOMELAB_API_URL',
-  FIREBASE_API_KEY: 'HOMELAB_FIREBASE_API_KEY',
-  SIGNING_PUBLIC_KEY: 'HOMELAB_SIGNING_PUBLIC_KEY',
+  SITE_URL: 'ZETTEL_SITE_URL',
+  API_URL: 'ZETTEL_API_URL',
+  FIREBASE_API_KEY: 'ZETTEL_FIREBASE_API_KEY',
+  SIGNING_PUBLIC_KEY: 'ZETTEL_SIGNING_PUBLIC_KEY',
   /** `1` liberta o app sem login (só desenvolvimento e testes; ignorado no app instalado). */
-  BYPASS: 'HOMELAB_ACCOUNT_BYPASS',
+  BYPASS: 'ZETTEL_ACCOUNT_BYPASS',
 } as const;
 
 const ED25519_PUBLIC_KEY_BYTES = 32;

@@ -28,7 +28,7 @@ interface PageHeaderProps {
 }
 
 /**
- * Cabeçalho padrão das telas com cara de homelab: prompt de terminal, título, descrição e ações.
+ * Cabeçalho padrão das telas com cara de Zettel: prompt de terminal, título, descrição e ações.
  * O título deve ser o mesmo texto do item da sidebar.
  *
  * **Fica fixo no topo:** dentro do `AppLayout` ele é desenhado (portal) no lugar fixo acima da
@@ -51,7 +51,7 @@ export function PageHeader({
 
   const prompt = (
     <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground select-none">
-      <span>root@homelab:~$</span>
+      <span>root@zettel:~$</span>
       <span>{command}</span>
       <span aria-hidden="true" className="inline-block h-3.5 w-1.5 animate-pulse bg-brand" />
     </div>

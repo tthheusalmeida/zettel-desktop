@@ -31,7 +31,7 @@ export function AccountGate({ children }: AccountGateProps) {
   if (!state) {
     return (
       <main className="flex h-svh items-center justify-center bg-background">
-        <LoadingState message="Abrindo o HomeLab…" />
+        <LoadingState message="Abrindo o Zettel…" />
       </main>
     );
   }

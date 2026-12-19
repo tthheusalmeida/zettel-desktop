@@ -1,16 +1,22 @@
 import * as path from 'node:path';
 
-import { resolveBinDir, resolveFrontDist, resolveResourcesDir } from './paths';
+import {
+  resolveBinDir,
+  resolveDataRoot,
+  resolveFrontDist,
+  resolveResourcesDir,
+  resolveUserDataDir,
+} from './paths';
 
 const root = path.resolve('/projects/desktop');
 
 describe('resolveFrontDist', () => {
-  it('when HOMELAB_FRONT_DIST_DIR is not set, should use dist-renderer inside the project', () => {
+  it('when ZETTEL_FRONT_DIST_DIR is not set, should use dist-renderer inside the project', () => {
     expect(resolveFrontDist(root, {})).toBe(path.join(root, 'dist-renderer'));
   });
 
-  it('when HOMELAB_FRONT_DIST_DIR is set, should use it', () => {
-    expect(resolveFrontDist(root, { HOMELAB_FRONT_DIST_DIR: '/x/dist' })).toBe('/x/dist');
+  it('when ZETTEL_FRONT_DIST_DIR is set, should use it', () => {
+    expect(resolveFrontDist(root, { ZETTEL_FRONT_DIST_DIR: '/x/dist' })).toBe('/x/dist');
   });
 });
 
@@ -47,5 +53,27 @@ describe('resolveBinDir packaged', () => {
     expect(resolveBinDir(resources, 'win32', 'x64', '/user')).toBe(
       path.join('/user', 'bin', 'win32-x64'),
     );
+  });
+});
+
+describe('resolveUserDataDir', () => {
+  it('when ZETTEL_USER_DATA_DIR is not set, should use the Zettel folder inside the app data folder', () => {
+    expect(resolveUserDataDir('/home/u/.config', {})).toBe(path.join('/home/u/.config', 'zettel'));
+  });
+
+  it('when ZETTEL_USER_DATA_DIR is set, should use it', () => {
+    expect(resolveUserDataDir('/home/u/.config', { ZETTEL_USER_DATA_DIR: '/x/user' })).toBe(
+      '/x/user',
+    );
+  });
+});
+
+describe('resolveDataRoot', () => {
+  it('when ZETTEL_DATA_ROOT_DIR is not set, should use Zettel inside Documents', () => {
+    expect(resolveDataRoot('/docs', {})).toBe(path.join('/docs', 'Zettel'));
+  });
+
+  it('when ZETTEL_DATA_ROOT_DIR is set, should use it', () => {
+    expect(resolveDataRoot('/docs', { ZETTEL_DATA_ROOT_DIR: '/x/root' })).toBe('/x/root');
   });
 });

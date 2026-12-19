@@ -1,10 +1,10 @@
 import { LOGIN_DONE_PAGE, LOGIN_PAGE_CSP } from './login-done-page';
 
 describe('LOGIN_DONE_PAGE', () => {
-  it('when the login ends, should say it is done and show the HomeLab brand', () => {
+  it('when the login ends, should say it is done and show the Zettel brand', () => {
     expect(LOGIN_DONE_PAGE).toContain('<h1>Pronto!</h1>');
-    expect(LOGIN_DONE_PAGE).toContain('Você já pode fechar esta aba e voltar ao HomeLab.');
-    expect(LOGIN_DONE_PAGE).toContain('<span class="name">HomeLab</span>');
+    expect(LOGIN_DONE_PAGE).toContain('Você já pode fechar esta aba e voltar ao Zettel.');
+    expect(LOGIN_DONE_PAGE).toContain('<span class="name">Zettel</span>');
     expect(LOGIN_DONE_PAGE).not.toContain('Bem-vindo');
   });
 

@@ -100,7 +100,7 @@ function setup(options: { engine?: boolean; bypass?: boolean } = {}) {
     now: () => clock.nowMs,
     publish: (state) => published.push(state),
     openExternal,
-    siteUrl: 'https://homelab.test/',
+    siteUrl: 'https://zettel.test/',
     timers,
   });
 
@@ -760,7 +760,7 @@ describe('AccountService.openSubscriptions', () => {
 
     await service.openSubscriptions();
 
-    expect(openExternal).toHaveBeenCalledWith('https://homelab.test/assinaturas/');
+    expect(openExternal).toHaveBeenCalledWith('https://zettel.test/assinaturas/');
   });
 });
 

@@ -30,7 +30,7 @@ const COPY: Record<AccountLockReason, LockCopy> = {
   "needs-internet": {
     title: "Conecte-se à internet",
     description:
-      "O HomeLab precisa confirmar o seu plano. Assim que a conexão voltar, o app abre sozinho.",
+      "O Zettel precisa confirmar o seu plano. Assim que a conexão voltar, o app abre sozinho.",
   },
   "terms-required": {
     title: "Aceite os Termos para continuar",
@@ -39,7 +39,7 @@ const COPY: Record<AccountLockReason, LockCopy> = {
   },
   "not-configured": {
     title: "Login não configurado",
-    description: "Esta instalação do HomeLab ainda não está ligada ao serviço de contas.",
+    description: "Esta instalação do Zettel ainda não está ligada ao serviço de contas.",
   },
 };
 
@@ -63,7 +63,7 @@ export function AccountLockScreen({ state }: AccountLockScreenProps) {
       <HexScene anchor={logoSpace} />
 
       <div ref={logoSpace} aria-hidden="true" className="relative size-[115px]" />
-      <span className="relative mb-4 text-3xl font-semibold tracking-tight select-none">HomeLab</span>
+      <span className="relative mb-4 text-3xl font-semibold tracking-tight select-none">Zettel</span>
 
       <Card className="relative h-72 w-96 max-w-full bg-card/85 backdrop-blur-md">
         <CardContent className="flex flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
